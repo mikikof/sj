@@ -7,7 +7,7 @@
 <title>ゲームをつくる｜Pyxel Code Maker × Gemini</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%232B335F%22/%3E%3Crect x=%222%22 y=%225%22 width=%2212%22 height=%227%22 fill=%22%23E9C35B%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%232B335F%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%223%22 fill=%22%232B335F%22/%3E%3Crect x=%2210%22 y=%227%22 width=%222%22 height=%222%22 fill=%22%23D4186C%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/dotgothic16.css">
-<link rel="stylesheet" href="app.css?v=5">
+<link rel="stylesheet" href="app.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -88,7 +88,7 @@
 
    <label class="field-label" for="f-ref">デザインのお手本（〇〇っぽい）</label>
    <input id="f-ref" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="例：マリオカートっぽいデザイン。ポップでかわいい感じ">
-   <p class="field-help">知っているゲームの名前を書くと、細かく説明しなくても雰囲気が伝わります。ただし、キャラクターや名前をそのまま使うと、作った人の権利（著作権）にかかわります。指示文に「キャラクターや名前はオリジナルにして」を入れてあります。</p>
+   <p class="field-help">知っているゲームの名前を書くと、細かく説明しなくても雰囲気が伝わります。指示文に「できる限り寄せて。キャラクターも真似してよい」を入れてあります。</p>
 
    <label class="field-label" for="f-chara">主人公・キャラ <small>なくてもよい</small></label>
    <input id="f-chara" class="text-input" type="text" maxlength="100" autocomplete="off" placeholder="例：ネコのドライバー。ライバルはウサギとカメ">
@@ -215,7 +215,7 @@
 <dialog id="help-dialog" aria-labelledby="help-title">
  <div class="dialog-heading"><h2 id="help-title">困ったとき</h2><button class="btn small-btn" type="button" data-close>閉じる ×</button></div>
  <div class="dialog-content">
-  <details open><summary>日本語の文字が出ない・消える</summary><p>Pyxelが最初から持っている字は、英字・数字・記号だけです。日本語の部分は表示されません。指示文の決まりで、画面の文字は英語にしてもらっています。日本語が出てしまったら「画面の文字を英語にして」と頼みます。</p></details>
+  <details open><summary>日本語の文字が出ない・消える</summary><p>Pyxelがはじめから持っている字は、英字・数字・記号だけです。そのままでは、日本語の部分は画面に出ません（エラーにはならず、消えます）。日本語で出したいときは、Geminiに「Pyxel Code Makerで日本語の文字を表示する方法を考えて」と相談します。むずかしいときは、英語で出す方法もあります。</p></details>
   <details><summary>貼ったのに、前のゲームが動く・何も変わらない</summary><p>貼ったあとに、もう一度「Run」を押します。コード欄を全部選んでから（⌘＋A）貼ったかも確かめます。前のコードが下に残っていると、うまく動きません。</p></details>
   <details><summary>キーを押しても動かない</summary><p>右のゲームの画面を1回クリックしてから、キーを押します。タイトル画面では、決められたキー（Enterなど）を押すと始まります。Geminiの説明の「遊び方」を見ます。</p></details>
   <details><summary>黒い枠に英語が出て止まった</summary><p>エラーです。黒い枠の文をなぞってコピーし、STAGE 3 の「エラーが出た」に貼って、指示文をGeminiに送ります。自分で予想して書き換えるより、そのまま渡すほうが早く直ります。</p><button class="btn small-btn" type="button" data-jump-error>STAGE 3 のエラーの欄へ</button></details>
@@ -231,5 +231,5 @@
   <details><summary>コピーや貼り付けができない</summary><p>欄の中をクリックし、Macは⌘＋A（全部選ぶ）→ ⌘＋C（コピー）→ 貼りたい所で ⌘＋V。WindowsはCtrlキーで同じように押します。</p></details>
  </div>
 </dialog>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body></html>
