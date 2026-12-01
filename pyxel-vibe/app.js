@@ -39,7 +39,8 @@ const FLOW = [
 ];
 const NOTES = [
   'お手本のゲームに、できる限り寄せて。キャラクターも真似してよい（パロディとして）',
-  'いまの Pyxel の書き方にして（Enter キーは pyxel.KEY_RETURN。KEY_ENTER は無い）'
+  'いまの Pyxel の書き方にして（Enter キーは pyxel.KEY_RETURN。KEY_ENTER は無い）',
+  '画面に日本語を出すときは、用意してある日本語の字のデータ nihongo12.bdf（小さい字がよいときは nihongo10.bdf）を、pyxel.init のあとで読み込み、pyxel.text の 5 つ目に渡して。字のデータが読み込めないときも止まらないように、次の形にして\n    try:\n        FONT = pyxel.Font("nihongo12.bdf")\n    except Exception:\n        FONT = None\n  文字を真ん中にそろえるときの幅は FONT.text_width(文字) で測って（FONT が None のときは len(文字) * 4）'
 ];
 const block = (title, list) => '「' + title + '」\n' + list.map(r => '-' + r).join('\n');
 const CM = 'Pyxel Code Maker（https://kitao.dev/pyxel/code-maker/）';
