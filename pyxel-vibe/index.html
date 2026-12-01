@@ -7,7 +7,7 @@
 <title>ゲームをつくる｜Pyxel Code Maker × Gemini</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%232B335F%22/%3E%3Crect x=%222%22 y=%225%22 width=%2212%22 height=%227%22 fill=%22%23E9C35B%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%232B335F%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%223%22 fill=%22%232B335F%22/%3E%3Crect x=%2210%22 y=%227%22 width=%222%22 height=%222%22 fill=%22%23D4186C%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/dotgothic16.css">
-<link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="app.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -23,7 +23,7 @@
 <button data-step="0" type="button"><span class="step-no">1</span><span class="step-text">準備する</span></button>
 <button data-step="1" type="button"><span class="step-no">2</span><span class="step-text">ひな形をつくる</span></button>
 <button data-step="2" type="button"><span class="step-no">3</span><span class="step-text">仕上げる</span></button>
-<button data-step="3" type="button"><span class="step-no">4</span><span class="step-text">保存する</span></button>
+<button data-step="3" type="button"><span class="step-no">4</span><span class="step-text">まとめる</span></button>
 </nav>
 <main id="main">
 
@@ -47,7 +47,7 @@
    <li><span class="sprite" data-sprite="pad" data-scale="3" aria-hidden="true"></span><b>遊ぶ</b><small>Run</small></li>
    <li><span class="sprite" data-sprite="hammer" data-scale="3" aria-hidden="true"></span><b>決める</b><small>直す所を1つ</small></li>
   </ol>
-  <p class="small">この4つをくり返して仕上げます（バイブコーディング）。目安は、頼み直し3回以上・数字を1つ自分で変える・Save → File で保存。</p>
+  <p class="small">この4つをくり返して仕上げます（バイブコーディング）。</p>
  </div>
 
  <div class="window todo">
@@ -57,19 +57,19 @@
     <li><b>Code Makerを開く</b><small>新しいタブで開きます。アカウントは要りません。開いてすぐは「Run」が薄い色で押せないので、押せる色になるまで待ちます。Code Makerのタブは1つだけ使います。</small><a class="btn primary" href="https://kitao.dev/pyxel/code-maker/" target="_blank" rel="noopener noreferrer">Code Makerを開く <span aria-hidden="true">↗</span></a></li>
     <li><b>Geminiを開く</b><small>学校のアカウントで入ります。右上の丸いアイコンを押して、学校のアドレスになっているか確かめます。</small><a class="btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Geminiを開く <span aria-hidden="true">↗</span></a></li>
     <li><b>Geminiの設定を「Hydrogen」・「標準」以上にする</b><small>モデルを切り替える所で「Hydrogen」を選び、「標準」以上にします。このゲーム作りでは、この設定を使います。</small></li>
-    <li><b>Code Makerの画面を、この図と見くらべる</b><small>左がコード、右がゲームの画面です。上に Load・Save・Run が並びます。</small></li>
+    <li><b>Code Makerの画面を、この図と見くらべる</b><small>左がコード、右がゲームの画面です。上の右に「Run」があります。</small></li>
    </ol>
    <figure class="cm-map" aria-label="Code Makerの画面の見取り図">
-    <div class="cm-bar"><span class="cm-title">Pyxel Code Maker</span><span class="cm-btn">Load ▼<i>A</i></span><span class="cm-btn">Save ▼<i>B</i></span><span class="cm-btn seg">Code｜Res</span><span class="cm-btn">Run<i>C</i></span></div>
-    <div class="cm-body"><div class="cm-code"><span class="cm-line"></span><span class="cm-line s"></span><span class="cm-line"></span><span class="cm-line m"></span><span class="cm-line s"></span><span class="cm-label">コード欄<i>D</i></span></div><div class="cm-run"><span class="cm-game"><span class="sprite" data-sprite="car" data-scale="2" aria-hidden="true"></span></span><span class="cm-label">ゲームの画面<i>E</i></span></div></div>
-    <figcaption><b>A</b> Load：保存したZIPを開く　<b>B</b> Save：ZIPに保存する　<b>C</b> Run：動かす　<b>D</b> ここにコードを貼る　<b>E</b> クリックしてからキーで遊ぶ。エラーは上に黒い枠で出る　<b>Code｜Res</b> Resを押すと絵を描く画面に変わる。コードに戻すときはCode</figcaption>
+    <div class="cm-bar"><span class="cm-title">Pyxel Code Maker</span><span class="cm-btn seg">Load ▼</span><span class="cm-btn seg">Save ▼</span><span class="cm-btn seg">Code｜Res</span><span class="cm-btn">Run<i>A</i></span></div>
+    <div class="cm-body"><div class="cm-code"><span class="cm-line"></span><span class="cm-line s"></span><span class="cm-line"></span><span class="cm-line m"></span><span class="cm-line s"></span><span class="cm-label">コード欄<i>B</i></span></div><div class="cm-run"><span class="cm-game"><span class="sprite" data-sprite="car" data-scale="2" aria-hidden="true"></span></span><span class="cm-label">ゲームの画面<i>C</i></span></div></div>
+    <figcaption><b>A</b> Run：動かす　<b>B</b> ここにコードを貼る　<b>C</b> クリックしてからキーで遊ぶ。エラーは上に黒い枠で出る　<b>Code｜Res</b> Resを押すと絵を描く画面に変わる。コードに戻すときはCode</figcaption>
    </figure>
   </div>
  </div>
 
  <div class="alert">
   <span class="sprite" data-sprite="warn" data-scale="3" aria-hidden="true"></span>
-  <p><b>Code Makerは、タブを閉じたり読み込み直したりすると、コードが最初の見本に戻ります。</b>動いたら、そのたびに Save → File で保存します（STAGE 4）。</p>
+  <p><b>Code Makerは、タブを閉じたり読み込み直したりすると、コードが最初の見本に戻ります。</b>そのときは、Geminiのチャットにあるいちばん新しいコードを、もう一度貼ります。</p>
  </div>
  <div class="row end"><button class="btn primary big" type="button" data-go="1">ひな形をつくる <span aria-hidden="true">→</span></button></div>
 </section>
@@ -114,7 +114,7 @@
    <li><span>4</span><div><b>「Run」を押し、右のゲームの画面を1回クリックしてから、キーで遊ぶ。</b><small>クリックしないと、キーがゲームに届きません。</small></div></li>
   </ol>
   <div class="split-note">
-   <div class="ok-box"><span class="sprite" data-sprite="star" data-scale="2" aria-hidden="true"></span><p><b>動いた</b>→ すぐに Code Makerの「Save ▼」→「File」で保存し（くわしくは STAGE 4）、STAGE 3 へ。</p></div>
+   <div class="ok-box"><span class="sprite" data-sprite="star" data-scale="2" aria-hidden="true"></span><p><b>動いた</b>→ STAGE 3 へ。</p></div>
    <div class="ng-box"><span class="sprite" data-sprite="warn" data-scale="2" aria-hidden="true"></span><p><b>黒い枠に英語が出て止まった</b>→ エラーです。STAGE 3 の「エラーが出た」で、直してもらう指示文を作ります。</p></div>
   </div>
  </div>
@@ -123,9 +123,7 @@
 
 <!-- 03 仕上げる -->
 <section class="stage" data-panel="2" aria-labelledby="title-2" hidden>
- <div class="stage-title"><div><p class="eyebrow">STAGE 3 ／ 仕上げる</p><h1 id="title-2" tabindex="-1">遊んで、1つ直す。これをくり返す。</h1><p class="lead">1回に頼むのは1つだけ。返ってきたら全文を貼り替えて、Runで確かめます。</p></div>
-  <div class="counter" aria-live="polite"><p class="counter-label">頼んだ回数</p><p class="counter-num"><b id="count-num">0</b> 回</p><div class="hearts" id="hearts" aria-hidden="true"></div><p class="counter-goal" id="count-goal">目標は3回以上</p></div>
- </div>
+ <div class="stage-title"><div><p class="eyebrow">STAGE 3 ／ 仕上げる</p><h1 id="title-2" tabindex="-1">遊んで、1つ直す。これをくり返す。</h1><p class="lead">1回に頼むのは1つだけ。返ってきたら全文を貼り替えて、Runで確かめます。</p></div></div>
 
  <div class="grid two prompt-grid">
   <div class="window form-card">
@@ -138,17 +136,8 @@
    <div id="mode-change" role="tabpanel" aria-labelledby="tab-change" data-mode-panel="change">
     <label class="field-label" for="f-change"><span class="code-no">1</span>どこを、どう変えたい？（1つだけ）</label>
     <textarea id="f-change" class="text-area" maxlength="400" placeholder="例：ステージの数を5つにして。"></textarea>
-    <div class="example-label">例から選ぶ <small>選んでから、自分のゲームに合わせて書き換える</small></div>
-    <div class="chips" id="change-chips">
-     <button type="button" class="chip" data-change="stage">ステージ数</button>
-     <button type="button" class="chip" data-change="level">難しさ</button>
-     <button type="button" class="chip" data-change="look">見た目・色</button>
-     <button type="button" class="chip" data-change="chara">キャラ</button>
-     <button type="button" class="chip" data-change="sound">音</button>
-     <button type="button" class="chip" data-change="control">操作</button>
-     <button type="button" class="chip" data-change="title">タイトル・終わり</button>
-     <button type="button" class="chip" data-change="item">アイテム</button>
-    </div>
+    <div class="example-label">変えられる所のヒント <small>押すと例が入ります。自分のゲームに合わせて書き換えます</small></div>
+    <div class="hint-groups" id="change-chips"></div>
    </div>
 
    <div id="mode-error" role="tabpanel" aria-labelledby="tab-error" data-mode-panel="error" hidden>
@@ -166,48 +155,17 @@
     <input id="f-bug-want" class="text-input" type="text" maxlength="150" autocomplete="off" placeholder="例：少しの間だけスピードが上がってほしい">
     <p class="field-help">エラーでは止まらないのに思った動きにならないときは、この3つに分けて伝えると直りやすくなります。</p>
    </div>
-
-   <details class="option-box" id="fresh-box">
-    <summary>いまのコードを添えるとき（自分で数字を変えた・ZIPから戻した・新しい会話にした）</summary>
-    <p class="small">Geminiは、自分が最後に出したコードしか知りません。自分で数字を変えたあとや、ZIPから前のコードに戻したあとは、Code Makerのコード欄を全部選んでコピーし、ここに貼ります。貼らずに頼むと、変える前のコードで全文が返ってきます。新しい会話は、Geminiの画面の左上の「チャットを新規作成」から始めます。指示文をコピーすると、この欄は空に戻ります。</p>
-    <textarea id="f-current" class="text-area code-text" spellcheck="false" placeholder="Code Makerのコード欄をクリック → ⌘＋A → ⌘＋C → ここに ⌘＋V"></textarea>
-    <p class="paste-state" id="current-state">未入力</p>
-   </details>
   </div>
 
   <div class="window prompt-card">
-   <div class="block-heading"><p class="window-title"><span class="code-no">2</span>Geminiに送る指示文</p><span id="next-state" class="tag">同じ会話で続ける</span></div>
+   <div class="block-heading"><p class="window-title"><span class="code-no">2</span>Geminiに送る指示文</p><span id="next-state" class="tag">同じチャットで続ける</span></div>
    <textarea id="next-prompt" class="prompt-output" readonly aria-label="Geminiに送る指示文の全文"></textarea>
    <div class="row"><button id="copy-next" class="btn primary" type="button">指示文をコピー</button><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Geminiへ <span aria-hidden="true">↗</span></a></div>
    <ol class="after-list">
-    <li>Geminiに貼って送る。</li>
+    <li>Geminiの同じチャットに貼って送る。</li>
     <li>返ってきたコードをコピーの印でコピーし、Code Makerのコード欄を全部選んで（⌘＋A）貼り替える。2つに分かれて出たときは、1つ目のあとに2つ目を続けて貼る。</li>
-    <li>Runを押して遊ぶ。うまくいったら Save → File。</li>
+    <li>Runを押して遊ぶ。</li>
    </ol>
-  </div>
- </div>
-
- <div class="grid two">
-  <div class="window self-edit">
-   <p class="window-title"><span class="sprite" data-sprite="hammer" data-scale="2" aria-hidden="true"></span>自分の手で変える</p>
-   <p>コードのいちばん上に、大文字の名前の数字が並んでいます。AIに頼まなくても、この数字は自分で書き換えられます。</p>
-   <pre class="code-sample" aria-label="先頭の数字の例"><span class="c-name">STAGE_COUNT</span> = <span class="c-num">3</span>   <span class="c-com"># ステージの数</span>
-<span class="c-name">RIVAL_SPEED</span> = <span class="c-num">1.5</span> <span class="c-com"># ライバルの速さ</span>
-<span class="c-name">TIME_LIMIT</span>  = <span class="c-num">60</span>  <span class="c-com"># 制限時間（秒）</span></pre>
-   <ol class="guide-list compact">
-    <li><b>キーボードの「英数」を押してから、数字を1つ書き換えて、Runを押す。</b><small>日本語入力のままだと「.」が「。」に、数字が全角になり、SyntaxError: invalid character で止まります。数字だけを変え、=や名前は消さない。Windowsは「半角/全角」キーで切り替えます。</small></li>
-    <li><b>遊んで、何が変わったかを確かめる。</b></li>
-    <li><b>変えた所を下に書いておく。</b><small>このあとGeminiに頼むときは、上の「いまのコードを添えるとき」の欄にいまのコードを貼ります。貼らずに頼むと、自分で変えた数字が元に戻ります。</small></li>
-   </ol>
-   <label class="field-label" for="f-self">自分で変えた所</label>
-   <input id="f-self" class="text-input" type="text" maxlength="120" autocomplete="off" placeholder="例：RIVAL_SPEED を 1.5 → 2.2 にした。ライバルが速くなった">
-  </div>
-  <div class="window log-card">
-   <p class="window-title"><span class="sprite" data-sprite="scroll" data-scale="2" aria-hidden="true"></span>頼んだことの記録</p>
-   <p class="small muted">指示文をコピーすると、ここに1行ずつ記録されます。記録はこのブラウザの中だけにあります。</p>
-   <ol id="log-list" class="log-list"></ol>
-   <p id="log-empty" class="small muted">まだありません。</p>
-   <div class="row"><button type="button" class="btn small-btn" id="copy-log">記録をコピー</button><button type="button" class="text-button" id="clear-log">記録を消す</button></div>
   </div>
  </div>
 
@@ -219,40 +177,21 @@
    <li><b>起きたことをそのまま伝える。</b><span>「Zを押すと止まる。本当は少しだけ速くなってほしい」のように、したこと・起きたこと・してほしいことに分けます。</span></li>
    <li><b>変えたくない所も書く。</b><span>「スピードはいまのままで」「タイトル画面は変えないで」。頼んだ所だけを直すことは、最初の指示文でも頼んであります。</span></li>
    <li><b>毎回、全文を貼り替える。</b><span>コードの一部だけを貼り足すと、字下げがずれて止まりやすくなります。</span></li>
-   <li><b>動いたら保存する。</b><span>Save → File。壊れても、保存したZIPを Load → File で開けば、その時点に戻れます。</span></li>
-   <li><b>同じエラーが3回直らないときは、戻る。</b><span>最後に保存したZIPを開き、頼み方を変えるか、新しい会話でいまのコードを添えて頼みます。</span></li>
+   <li><b>同じエラーが3回直らないときは、頼み方を変える。</b><span>エラーの文だけでなく、そのとき何をしていたか（Zを押したとき、など）も書きます。</span></li>
    <li><b>返ってきた説明も読む。</b><span>どこを変えたと書いてあるかを確かめてから、Runを押します。</span></li>
+   <li><b>コードの先頭の数字も見る。</b><span>ステージ数や速さなどの数字が、先頭にまとまっています。どの数字が何を決めているかが分かると、次に頼むことを決めやすくなります。</span></li>
   </ol>
  </div>
- <div class="row end"><button class="btn primary big" type="button" data-go="3">保存する <span aria-hidden="true">→</span></button></div>
+ <div class="row end"><button class="btn primary big" type="button" data-go="3">まとめる <span aria-hidden="true">→</span></button></div>
 </section>
 
-<!-- 04 保存する -->
+<!-- 04 まとめる -->
 <section class="stage" data-panel="3" aria-labelledby="title-3" hidden>
- <div class="stage-title"><div><p class="eyebrow">STAGE 4 ／ 保存する</p><h1 id="title-3" tabindex="-1">動いたら、ZIPに保存する。</h1><p class="lead">Code Makerは、自分で保存しないとコードが残りません。授業の終わりだけでなく、動いたらそのたびに保存します。</p></div></div>
-
- <div class="grid two">
-  <div class="window">
-   <p class="window-title"><span class="sprite" data-sprite="disk" data-scale="2" aria-hidden="true"></span>保存する</p>
-   <ol class="guide-steps">
-    <li><span>1</span><div><b>Code Makerの「Save ▼」→「File」を押す。</b></div></li>
-    <li><span>2</span><div><b>名前を付けて保存する。</b><small>Chromeでは保存する場所と名前を聞かれます。最初の名前は pyxel-project.zip です。ゲーム名と回数を入れると、あとで見分けられます（例：candy-race-3.zip）。2回目からは前に付けた名前が出るので、数字を1つ増やしてから保存します。そのまま保存すると、前のZIPに上書きされます。</small></div></li>
-    <li><span>3</span><div><b>保存したZIPは、ほどかずにそのまま置いておく。</b><small>Safariでは名前を聞かれず、「ダウンロード」フォルダに入ります。ZIPが無くてフォルダだけがあるときは、Safariが自動でほどいています。そのフォルダを右クリックして「圧縮」を選ぶと、ZIPに戻ります。</small></div></li>
-   </ol>
-  </div>
-  <div class="window">
-   <p class="window-title"><span class="sprite" data-sprite="clip" data-scale="2" aria-hidden="true"></span>続きを作る・前に戻る</p>
-   <ol class="guide-steps">
-    <li><span>1</span><div><b>Code Makerを開き、「Load ▼」→「File」を押す。</b></div></li>
-    <li><span>2</span><div><b>保存したZIPを選ぶ。</b><small>コード欄が、保存したときのコードに戻ります。</small></div></li>
-    <li><span>3</span><div><b>Runで動くか確かめてから、続きを頼む。</b><small>Geminiには、STAGE 3 の「いまのコードを添えるとき」の欄にいまのコードを貼ってから頼みます。</small></div></li>
-   </ol>
-  </div>
- </div>
+ <div class="stage-title"><div><p class="eyebrow">STAGE 4 ／ まとめる</p><h1 id="title-3" tabindex="-1">遊び方を、メモしておく。</h1><p class="lead">作品は、あとで出して見せ合います。そのときに書く遊び方を、いまのうちにメモしておきます。</p></div></div>
 
  <div class="window memo-card">
   <p class="window-title"><span class="sprite" data-sprite="pad" data-scale="2" aria-hidden="true"></span>遊び方メモ</p>
-  <p class="small">作品は、あとでZIPを出して見せ合います。そのときに書く「遊び方」を、いまのうちにメモしておきます。このブラウザにだけ残ります。</p>
+  <p class="small muted">このブラウザにだけ残ります。</p>
   <div class="grid two tight">
    <div>
     <label class="field-label" for="f-name">ゲームの名前</label>
@@ -272,7 +211,7 @@
 
  <div class="alert">
   <span class="sprite" data-sprite="warn" data-scale="3" aria-hidden="true"></span>
-  <p><b>作品の出し方は、次の回に知らせます。</b>それまで、保存したZIPを消さずに残しておきます。</p>
+  <p><b>作品の出し方は、次の回に知らせます。</b></p>
  </div>
 </section>
 
@@ -292,12 +231,12 @@
   <details><summary>Geminiのコードが右側の別の画面に出た</summary><p>その画面の上の端にあるコピーの印でコピーします。見つからないときは「コードをチャットの中に、1つのコードブロックで出して」と送ります。</p></details>
   <details><summary>SyntaxError: invalid character と出た</summary><p>コードの中に、日本語入力の「。」や全角の数字・記号が入っています。エラーの文に出ている行を見て、キーボードの「英数」を押してから打ち直します。分からなければ、そのままエラーを STAGE 3 に貼って頼みます。</p></details>
   <details><summary>Geminiが説明だけで、コードを出さない</summary><p>「main.py の全文を、1つのコードブロックで出して」と送ります。</p></details>
-  <details><summary>画面が真っ黒・固まった</summary><p>もう一度「Run」を押します。それでも直らないときは、読み込み直す前に、コード欄を全部選んでコピーし、このページの STAGE 3「いまのコードを添えるとき」の欄に貼っておきます。Code Makerは読み込み直すとコードが最初の見本に戻ります。</p></details>
+  <details><summary>画面が真っ黒・固まった</summary><p>もう一度「Run」を押します。それでも直らないときは、Code Makerを読み込み直します。コードは最初の見本に戻るので、Geminiのチャットにあるいちばん新しいコードを貼り直します。</p></details>
   <details><summary>「Res」を押したら、コードが消えた</summary><p>Resは絵を描く画面です。上の「Code」を押すと、コードの画面に戻ります。</p></details>
-  <details><summary>コードを消してしまった・壊れてしまった</summary><p>最後に保存したZIPを、「Load ▼」→「File」で開きます。保存していなかったときは、Geminiの会話に残っている、いちばん新しいコードをコピーして貼り直します。</p></details>
+  <details><summary>コードを消してしまった・壊れてしまった</summary><p>Geminiのチャットに残っている、いちばん新しいコードをコピーして貼り直します。</p></details>
   <details><summary>音が大きい</summary><p>パソコンの音量を下げるか、イヤホンを使います。音そのものを変えたいときは、STAGE 3 の「音」の例から頼みます。</p></details>
   <details><summary>コピーや貼り付けができない</summary><p>欄の中をクリックし、Macは⌘＋A（全部選ぶ）→ ⌘＋C（コピー）→ 貼りたい所で ⌘＋V。WindowsはCtrlキーで同じように押します。</p></details>
  </div>
 </dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body></html>

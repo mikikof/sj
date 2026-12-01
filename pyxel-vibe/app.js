@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const KEY = 'sj-pyxel-vibe-v1';
-const titles = ['準備する', 'ひな形をつくる', '仕上げる', '保存する'];
+const titles = ['準備する', 'ひな形をつくる', '仕上げる', 'まとめる'];
 
 /* ドットの絵。1 字が 1 マス。'.' は透明 */
 const PAL = {K:'#14172b',W:'#ffffff',w:'#eeeeee',R:'#d4186c',P:'#ff9798',Y:'#e9c35b',O:'#d38441',G:'#70c6a9',T:'#19959c',B:'#395c98',b:'#7696de',S:'#a9c1ff',N:'#2b335f',U:'#7e2072',A:'#a3a3a3',F:'#edc7b0'};
@@ -51,31 +51,29 @@ const PRESETS = {
   shoot: {genre:'シューティングゲーム', ref:'インベーダーゲームっぽい。星がきらきらする夜空', chara:'宇宙を飛ぶ小さなロケット。敵はカラフルなUFO', rule:'敵の弾に3回当たったら終わり。最後にボスを倒すとクリア'},
   catch: {genre:'落ちてくる物をキャッチするゲーム', ref:'どうぶつの森っぽい、やさしい雰囲気。果物の木がある草原', chara:'かごを持ったクマ', rule:'果物を取ると点が入る。ハチに当たると点が減る。60秒で終わり'}
 };
-const CHANGES = {
-  stage:'ステージの数を5つにして。',
-  level:'ステージが進むごとに、敵の速さを少しずつ上げて。',
-  look:'背景の色をパステルのピンクにして。',
-  chara:'主人公に丸い耳をつけて。',
-  sound:'アイテムを取ったときに、明るくて短い「ピロン」という音を鳴らして。',
-  control:'Zを押すと、3秒だけ速くなるようにして。',
-  title:'タイトル画面に、ゲーム名を大きく出して。',
-  item:'星のアイテムを出して、取ると5秒間スピードが上がるようにして。'
-};
+/* 変えられる所のヒント（本人 12/1「変更する部分をもっと増やしてそれをヒントにさせたい」）。どの例も 1 回に 1 つの頼み */
+const HINTS = [
+  ['ステージ', [['ステージ数','ステージの数を5つにして。'], ['コース・地形','ステージごとに、道や地面の形を変えて。'], ['背景','背景に雲と山を描いて、少しずつ流れるようにして。'], ['ゴール','ゴールしたときに、花火が上がるようにして。']]],
+  ['難しさ', [['敵の速さ','ステージが進むごとに、敵の速さを少しずつ上げて。'], ['敵の数','敵の数を、いまの2倍にして。'], ['制限時間','制限時間を60秒にして、画面の右上に残り時間を出して。'], ['体力・残機','体力を3にして、ハートで画面に出して。']]],
+  ['見た目', [['色','背景の色をパステルのピンクにして。'], ['キャラの形','主人公に丸い耳をつけて。'], ['エフェクト','敵に当たったとき、画面が少しゆれるようにして。'], ['動き','主人公が動くとき、足が動いて見えるようにして。']]],
+  ['遊び', [['アイテム','星のアイテムを出して、取ると5秒間スピードが上がるようにして。'], ['ボス','最後のステージに、大きなボスを出して。'], ['新しい操作','Zを押すと、3秒だけ速くなるようにして。'], ['スコア','コインを取ると10点入るようにして、点数を画面に出して。'], ['ハイスコア','いちばん良かった点数を、タイトル画面に出して。']]],
+  ['音', [['効果音','アイテムを取ったときに、明るくて短い「ピロン」という音を鳴らして。'], ['BGM','遊んでいる間、明るいBGMが流れるようにして。']]],
+  ['画面', [['タイトル画面','タイトル画面に、ゲーム名を大きく出して。'], ['遊び方の画面','タイトルのあとに、操作のしかたを英語で出す画面を入れて。'], ['ゲームオーバー','ゲームオーバーの画面に、もう一度遊ぶ方法を出して。'], ['クリア画面','クリアしたら、かかった時間と点数を出して。']]]
+];
+const HINT_TEXTS = HINTS.flatMap(([, list]) => list.map(([, t]) => t));
 const FIELDS = ['genre','ref','chara','rule'];
 const MEMO = ['name','howto','goal','point'];
-const MODE_LABEL = {change:'変えたい', error:'エラー', bug:'動き', first:'ひな形'};
 
-let state = {f:{genre:'',ref:'',chara:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}, current:'', self:'', memo:{name:'',howto:'',goal:'',point:''}, log:[]};
+let state = {f:{genre:'',ref:'',chara:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}, memo:{name:'',howto:'',goal:'',point:''}};
 let storageOk = true;
 try {
   const old = JSON.parse(localStorage.getItem(KEY));
   if (old && old.version === 1) {
     for (const k of FIELDS) if (old.f && typeof old.f[k] === 'string') state.f[k] = old.f[k];
-    for (const k of ['change','error','current','self']) if (typeof old[k] === 'string') state[k] = old[k];
+    for (const k of ['change','error']) if (typeof old[k] === 'string') state[k] = old[k];
     if (['change','error','bug'].includes(old.mode)) state.mode = old.mode;
     if (old.bug) for (const k of ['do','got','want']) if (typeof old.bug[k] === 'string') state.bug[k] = old.bug[k];
     if (old.memo) for (const k of MEMO) if (typeof old.memo[k] === 'string') state.memo[k] = old.memo[k];
-    if (Array.isArray(old.log)) state.log = old.log.filter(x => x && typeof x.text === 'string' && typeof x.kind === 'string').slice(-60);
   }
 } catch (e) { storageOk = false; }
 function persist() { try { localStorage.setItem(KEY, JSON.stringify({...state, version:1})); } catch (e) { if (storageOk) { storageOk = false; toast('このブラウザでは入力を残せません。ページを閉じると消えます。'); } } }
@@ -114,9 +112,8 @@ function renderFirst() {
   const tag = $('#prompt-state'); tag.textContent = ready ? 'コピーできます' : 'ジャンルを書くと完成'; tag.classList.toggle('ready', ready);
 }
 
-/* 続きの指示文。同じチャットなら頼みたいことだけ（進め方は 1 回目で決めてある）。いまのコードを添えるときは、新しいチャットでも通じるように進め方と注意も入れる */
+/* 続きの指示文。進め方は 1 回目で決めてあるので、同じチャットに頼みたいことだけを送る */
 function nextPrompt() {
-  const fresh = !!clean(state.current);
   let ask;
   if (state.mode === 'error') {
     ask = 'Code Maker で動かしたら、次のエラーが出て止まった。直して。\n\n' + (clean(state.error) || '（ここに黒い枠のエラーの文が入ります）');
@@ -126,23 +123,14 @@ function nextPrompt() {
   } else {
     ask = '次のように修正して。\n\n' + (clean(state.change) || '（ここに、変えたいことが入ります）');
   }
-  if (!fresh) return ask + '\n\n修正したコードの全文を出して。';
-  return CM + 'で動くゲームを作っている。下の「いまのコード」をもとに、次の頼みを聞いて。\n\n' + ask +
-    '\n\n' + block('このチャットの進め方', FLOW) + '\n\n' + block('Code Maker で動かすための注意', NOTES) +
-    '\n\n「いまのコード」\n```python\n' + state.current.replace(/\s+$/, '') + '\n```';
+  return ask + '\n\n修正したコードの全文を出して。';
 }
 function nextReady() {
   if (state.mode === 'error') return !!clean(state.error);
   if (state.mode === 'bug') return !!(clean(state.bug.do) || clean(state.bug.got)) && !!clean(state.bug.want);
   return !!clean(state.change);
 }
-function renderNext() {
-  $('#next-prompt').value = nextPrompt();
-  const fresh = !!clean(state.current);
-  const tag = $('#next-state'); tag.textContent = fresh ? 'いまのコードつき' : '同じ会話で続ける'; tag.classList.toggle('ready', fresh);
-  const cs = $('#current-state'); const lines = fresh ? state.current.split('\n').length : 0;
-  cs.textContent = fresh ? '貼りました（' + lines + ' 行）。指示文の最後に入っています。' : '未入力（Geminiが最後に出したコードを土台にする指示文です）'; cs.classList.toggle('done', fresh);
-}
+function renderNext() { $('#next-prompt').value = nextPrompt(); }
 function setMode(m, focus) {
   state.mode = m; persist();
   $$('[data-mode]').forEach(b => { const on = b.dataset.mode === m; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -151,40 +139,23 @@ function setMode(m, focus) {
   if (focus) { const t = {change:'#f-change', error:'#f-error', bug:'#f-bug-do'}[m]; $(t).focus(); }
 }
 
-/* 記録と回数 */
-function countAsks() { return state.log.filter(x => x.kind !== 'first').length; }
-function renderLog() {
-  const ol = $('#log-list'); ol.textContent = '';
-  let n = 0;
-  state.log.forEach(r => {
-    const li = document.createElement('li');
-    const no = document.createElement('span'); no.className = 'log-no';
-    if (r.kind === 'first') no.textContent = 'ひな形'; else { n += 1; no.textContent = n + '回目'; }
-    const kind = document.createElement('span'); kind.className = 'log-kind'; kind.textContent = (MODE_LABEL[r.kind] || '') + '・' + (r.at || '');
-    const text = document.createElement('span'); text.className = 'log-text'; text.textContent = r.text;
-    li.append(no, kind, text); ol.appendChild(li);
+/* ヒントの札を並べる */
+function renderHints() {
+  const box = $('#change-chips'); box.textContent = '';
+  HINTS.forEach(([group, list]) => {
+    const row = document.createElement('div'); row.className = 'hint-row';
+    const label = document.createElement('span'); label.className = 'hint-label'; label.textContent = group;
+    const chips = document.createElement('div'); chips.className = 'chips';
+    list.forEach(([name, text]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = name; b.dataset.hint = text;
+      b.addEventListener('click', () => {
+        if (clean(state.change) && !HINT_TEXTS.includes(state.change) && !confirm('書いてある内容を、この例に置き換えますか？')) return;
+        state.change = text; $('#f-change').value = text; persist(); renderNext(); $('#f-change').focus();
+      });
+      chips.appendChild(b);
+    });
+    row.append(label, chips); box.appendChild(row);
   });
-  $('#log-empty').hidden = state.log.length > 0;
-  ol.scrollTop = ol.scrollHeight;
-  const c = countAsks();
-  $('#count-num').textContent = String(c);
-  const hearts = $('#hearts'); hearts.textContent = '';
-  for (let i = 0; i < 5; i++) { const s = document.createElement('span'); s.className = 'sprite'; s.innerHTML = spriteSvg(i < c ? 'heart' : 'heart0', 3); hearts.appendChild(s); }
-  if (c > 5) { const more = document.createElement('span'); more.className = 'counter-goal'; more.textContent = '+' + (c - 5); hearts.appendChild(more); }
-  $('#count-goal').textContent = c >= 3 ? '目標の3回に届きました' : '目標は3回以上（あと' + (3 - c) + '回）';
-}
-function addLog(kind, summary, full) {
-  const last = state.log[state.log.length - 1];
-  if (last && last.full === full) return false;
-  const d = new Date();
-  state.log.push({kind, text: summary.slice(0, 120), full: full.slice(0, 4000), at: (d.getMonth() + 1) + '/' + d.getDate() + ' ' + d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0')});
-  if (state.log.length > 60) state.log = state.log.slice(-60);
-  persist(); renderLog(); return true;
-}
-function summary() {
-  if (state.mode === 'error') { const lines = clean(state.error).split('\n').filter(Boolean); return lines[lines.length - 1] || 'エラー'; }
-  if (state.mode === 'bug') return [oneLine(state.bug.do), oneLine(state.bug.got)].filter(Boolean).join('、') + ' → ' + oneLine(state.bug.want);
-  return oneLine(state.change);
 }
 
 async function copy(text, field) {
@@ -218,14 +189,14 @@ $$('[data-preset]').forEach(b => b.addEventListener('click', () => {
   persist(); renderFirst(); toast('例を入れました。自分のゲームに合わせて書き換えてください。');
 }));
 $('#clear-fields').addEventListener('click', () => {
-  if (FIELDS.some(k => clean(state.f[k])) && !confirm('5つの欄を空にしますか？')) return;
+  if (FIELDS.some(k => clean(state.f[k])) && !confirm('欄を全部空にしますか？')) return;
   for (const k of FIELDS) { state.f[k] = ''; $('#f-' + k).value = ''; }
   persist(); renderFirst(); $('#f-genre').focus();
 });
 $('#copy-first').addEventListener('click', async () => {
   if (!clean(state.f.genre)) { toast('ジャンルを書いてください。'); $('#f-genre').focus(); return; }
   const text = firstPrompt();
-  if (await copy(text, $('#first-prompt'))) addLog('first', [state.f.genre, state.f.ref].map(oneLine).filter(Boolean).join('・'), text);
+  await copy(text, $('#first-prompt'));
 });
 
 $$('[data-mode]').forEach(b => {
@@ -237,43 +208,17 @@ $('#f-change').addEventListener('input', () => { state.change = $('#f-change').v
 $('#f-error').value = state.error;
 $('#f-error').addEventListener('input', () => { state.error = $('#f-error').value; persist(); renderNext(); });
 for (const k of ['do','got','want']) { const el = $('#f-bug-' + k); el.value = state.bug[k]; el.addEventListener('input', () => { state.bug[k] = el.value; persist(); renderNext(); }); }
-$('#f-current').value = state.current;
-$('#f-current').addEventListener('input', () => { state.current = $('#f-current').value; persist(); renderNext(); });
-$$('[data-change]').forEach(b => b.addEventListener('click', () => {
-  const v = CHANGES[b.dataset.change];
-  if (clean(state.change) && !Object.values(CHANGES).includes(state.change) && !confirm('書いてある内容を、この例に置き換えますか？')) return;
-  state.change = v; $('#f-change').value = v; persist(); renderNext(); $('#f-change').focus();
-}));
 $('#copy-next').addEventListener('click', async () => {
   if (!nextReady()) {
     const msg = {change:'変えたいことを1つ書いてください。', error:'黒い枠のエラーの文を貼ってください。', bug:'「何をしたら・どうなった」と「本当はどうなってほしい」を書いてください。'}[state.mode];
     toast(msg); ({change:() => $('#f-change'), error:() => $('#f-error'), bug:() => (clean(state.bug.do) || clean(state.bug.got)) ? $('#f-bug-want') : $('#f-bug-do')})[state.mode]().focus(); return;
   }
-  const text = nextPrompt();
-  const withCode = !!clean(state.current);
-  if (await copy(text, $('#next-prompt'))) {
-    const added = addLog(state.mode, summary(), text);
-    if (withCode) {
-      /* 貼ったコードは 1 回で使い終わる。残すと、次の頼みにも古いコードが入り、Gemini がそれを土台に全文を返す */
-      state.current = ''; $('#f-current').value = ''; $('#fresh-box').open = false; persist(); renderNext();
-      toast('コピーしました。貼ったコードは欄から消しました。次からは、この会話で続けて頼めます。');
-    } else if (!added) toast('コピーしました。同じ指示文は、記録には1回だけ残します。');
-  }
+  await copy(nextPrompt(), $('#next-prompt'));
 });
-$('#f-self').value = state.self;
-$('#f-self').addEventListener('input', () => { state.self = $('#f-self').value; persist(); });
-$('#copy-log').addEventListener('click', () => {
-  if (!state.log.length) { toast('まだ記録がありません。'); return; }
-  let n = 0;
-  const text = state.log.map(r => (r.kind === 'first' ? 'ひな形' : (++n) + '回目') + '（' + (MODE_LABEL[r.kind] || '') + '）' + r.text).join('\n') + (clean(state.self) ? '\n自分で変えた所：' + oneLine(state.self) : '');
-  copy(text);
-});
-$('#clear-log').addEventListener('click', () => { if (!state.log.length) return; if (!confirm('頼んだことの記録を全部消しますか？')) return; state.log = []; persist(); renderLog(); });
-
 for (const k of MEMO) { const el = $('#f-' + k); el.value = state.memo[k]; el.addEventListener('input', () => { state.memo[k] = el.value; persist(); }); }
 $('#copy-memo').addEventListener('click', () => {
   const m = state.memo;
-  const text = ['ゲームの名前：' + oneLine(m.name), '操作のしかた：' + oneLine(m.howto), 'ゲームの目的：' + oneLine(m.goal), 'こだわった所：' + oneLine(m.point), '自分で変えた所：' + oneLine(state.self), '頼んだ回数：' + countAsks() + '回'].join('\n');
+  const text = ['ゲームの名前：' + oneLine(m.name), '操作のしかた：' + oneLine(m.howto), 'ゲームの目的：' + oneLine(m.goal), 'こだわった所：' + oneLine(m.point)].join('\n');
   copy(text);
 });
 
@@ -283,8 +228,7 @@ $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target !== d)
 $$('[data-jump-error]').forEach(b => b.addEventListener('click', () => { $('#help-dialog').close(); showStep(2, false); setMode('error', true); }));
 
 paintSprites();
-renderFirst(); setMode(state.mode, false); renderLog();
-if (clean(state.current)) $('#fresh-box').open = true;
+renderHints(); renderFirst(); setMode(state.mode, false);
 const m = location.hash.match(/^#step-([1-4])$/); showStep(m ? Number(m[1]) - 1 : 0, false);
 if (!storageOk) toast('このブラウザでは入力を残せない場合があります。');
 })();
