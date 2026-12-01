@@ -38,29 +38,16 @@
   <div class="hero-art" aria-hidden="true"><div class="scene"><span class="sprite" data-sprite="car" data-scale="6"></span><span class="sprite" data-sprite="flag" data-scale="5"></span></div></div>
  </div>
 
- <div class="grid two">
-  <div class="window goal">
-   <p class="window-title"><span class="sprite" data-sprite="star" data-scale="2" aria-hidden="true"></span>今日のゴール</p>
-   <p class="goal-text">Code Makerで動く、<mark>自分のゲーム</mark>をつくる。</p>
-   <ol class="mission-list">
-    <li><span class="mission-no">1</span><span><b>ゲームを決めて、Geminiにひな形を頼む</b><small>STAGE 2</small></span></li>
-    <li><span class="mission-no">2</span><span><b>Code Makerに貼って、動かす</b><small>STAGE 2</small></span></li>
-    <li><span class="mission-no">3</span><span><b>遊んで、1つ頼み直す。これを3回以上</b><small>STAGE 3</small></span></li>
-    <li><span class="mission-no">4</span><span><b>調整する数字を、自分の手で1つ変える</b><small>STAGE 3</small></span></li>
-    <li><span class="mission-no">5</span><span><b>Save → File で、ZIPに保存する</b><small>STAGE 4</small></span></li>
-   </ol>
-  </div>
-  <div class="window loop-card">
-   <p class="window-title"><span class="sprite" data-sprite="bubble" data-scale="2" aria-hidden="true"></span>バイブコーディングとは</p>
-   <p>コードを一から自分で書くのではなく、AIに言葉で頼み、動かして確かめ、また頼む。この往復でプログラムを作るやり方です。</p>
-   <ol class="loop" aria-label="くり返す順番">
-    <li><span class="sprite" data-sprite="bubble" data-scale="3" aria-hidden="true"></span><b>頼む</b><small>Gemini</small></li>
-    <li><span class="sprite" data-sprite="clip" data-scale="3" aria-hidden="true"></span><b>貼る</b><small>Code Maker</small></li>
-    <li><span class="sprite" data-sprite="pad" data-scale="3" aria-hidden="true"></span><b>遊ぶ</b><small>Run</small></li>
-    <li><span class="sprite" data-sprite="hammer" data-scale="3" aria-hidden="true"></span><b>決める</b><small>直す所を1つ</small></li>
-   </ol>
-   <p class="small">遊んで確かめるのは自分です。AIはゲームを遊べません。</p>
-  </div>
+ <div class="window goal">
+  <p class="window-title"><span class="sprite" data-sprite="star" data-scale="2" aria-hidden="true"></span>今日のゴール</p>
+  <p class="goal-text">Code Makerで動く、<mark>自分のゲーム</mark>をつくる。</p>
+  <ol class="loop" aria-label="くり返す順番">
+   <li><span class="sprite" data-sprite="bubble" data-scale="3" aria-hidden="true"></span><b>頼む</b><small>Gemini</small></li>
+   <li><span class="sprite" data-sprite="clip" data-scale="3" aria-hidden="true"></span><b>貼る</b><small>Code Maker</small></li>
+   <li><span class="sprite" data-sprite="pad" data-scale="3" aria-hidden="true"></span><b>遊ぶ</b><small>Run</small></li>
+   <li><span class="sprite" data-sprite="hammer" data-scale="3" aria-hidden="true"></span><b>決める</b><small>直す所を1つ</small></li>
+  </ol>
+  <p class="small">この4つをくり返して仕上げます（バイブコーディング）。目安は、頼み直し3回以上・数字を1つ自分で変える・Save → File で保存。</p>
  </div>
 
  <div class="window todo">
@@ -89,7 +76,7 @@
 
 <!-- 02 ひな形をつくる -->
 <section class="stage" data-panel="1" aria-labelledby="title-1" hidden>
- <div class="stage-title"><div><p class="eyebrow">STAGE 2 ／ ひな形をつくる</p><h1 id="title-1" tabindex="-1">どんなゲームか決めて、まず1回頼む。</h1><p class="lead">細かい所は、あとから直せます。最初はジャンルだけでも頼めます。お手本・キャラ・ステージの見た目も書くと、思った形に近くなります。</p></div></div>
+ <div class="stage-title"><div><p class="eyebrow">STAGE 2 ／ ひな形をつくる</p><h1 id="title-1" tabindex="-1">どんなゲームか決めて、まず1回頼む。</h1><p class="lead">細かい所は、あとから直せます。最初はジャンルだけでも頼めます。お手本も書くと、思った形に近くなります。</p></div></div>
 
  <div class="grid two prompt-grid">
   <div class="window form-card">
@@ -100,14 +87,11 @@
    <input id="f-genre" class="text-input" type="text" maxlength="60" autocomplete="off" placeholder="例：レースゲーム">
 
    <label class="field-label" for="f-ref">デザインのお手本（〇〇っぽい）</label>
-   <input id="f-ref" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="例：マリオカートっぽいデザイン">
-   <p class="field-help">知っているゲームの名前を書くと、細かく説明しなくても雰囲気が伝わります。ただし、キャラクターや名前をそのまま使うと、作った人の権利（著作権）にかかわります。指示文に「キャラクター・名前・絵はオリジナルにする」を入れてあります。</p>
+   <input id="f-ref" class="text-input" type="text" maxlength="80" autocomplete="off" placeholder="例：マリオカートっぽいデザイン。ポップでかわいい感じ">
+   <p class="field-help">知っているゲームの名前を書くと、細かく説明しなくても雰囲気が伝わります。ただし、キャラクターや名前をそのまま使うと、作った人の権利（著作権）にかかわります。指示文に「キャラクターや名前はオリジナルにして」を入れてあります。</p>
 
-   <label class="field-label" for="f-chara">主人公・キャラ</label>
+   <label class="field-label" for="f-chara">主人公・キャラ <small>なくてもよい</small></label>
    <input id="f-chara" class="text-input" type="text" maxlength="100" autocomplete="off" placeholder="例：ネコのドライバー。ライバルはウサギとカメ">
-
-   <label class="field-label" for="f-stage">ステージ・見た目</label>
-   <input id="f-stage" class="text-input" type="text" maxlength="100" autocomplete="off" placeholder="例：ポップでかわいい感じ。お菓子の国のコース">
 
    <label class="field-label" for="f-rule">ルール・入れたいこと <small>なくてもよい</small></label>
    <textarea id="f-rule" class="text-area short" maxlength="300" placeholder="例：3周したらゴール。コースにある星を取るとスピードアップ"></textarea>
@@ -117,7 +101,6 @@
   <div class="window prompt-card">
    <div class="block-heading"><p class="window-title"><span class="code-no">2</span>Geminiに送る指示文</p><span id="prompt-state" class="tag">ジャンルを書くと完成</span></div>
    <textarea id="first-prompt" class="prompt-output" readonly aria-label="Geminiに送る指示文の全文"></textarea>
-   <details class="rules-note"><summary>「守ること」は何のため？</summary><p>Code Makerで止まらずに動くための決まりです。画面の文字を英語にするのは、Pyxelがはじめから持っている文字には日本語が無く、日本語の部分は画面に出ないからです。Enterのキーは、Pyxelでは KEY_RETURN という名前です（KEY_ENTER と書くと止まります）。調整したい数字を先頭にまとめてもらうのは、あとで自分の手で数字を変えられるようにするためです。</p></details>
    <div class="row"><button id="copy-first" class="btn primary" type="button">指示文をコピー</button><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Geminiへ <span aria-hidden="true">↗</span></a></div>
   </div>
  </div>
@@ -127,7 +110,7 @@
   <ol class="guide-steps">
    <li><span>1</span><div><b>Geminiの入力欄に貼って、送る。</b><small>送る前に、設定が「Hydrogen」・「標準」以上になっているかを見ます。返事が出るまで少し待ちます。</small></div></li>
    <li><span>2</span><div><b>コードの枠の右上にある、四角が2つ重なった印（コードをコピー）を押す。</b><small>マウスでなぞると、説明の文まで入ってしまいます。右側に別の画面が開いてコードが出たときは、その画面の上の端にあるコピーの印を押します。</small></div></li>
-   <li><span>3</span><div><b>Code Makerの左のコード欄をクリックし、全部選んで（⌘＋A）、貼る（⌘＋V）。</b><small>最初からある見本のコードは、消してかまいません。WindowsはCtrl＋A・Ctrl＋V。</small></div></li>
+   <li><span>3</span><div><b>Code Makerの左のコード欄をクリックし、全部選んで（⌘＋A）、貼る（⌘＋V）。</b><small>最初からある見本のコードは、消してかまいません。WindowsはCtrl＋A・Ctrl＋V。コードが「2つに分けて出します」と2つに分かれて出たときは、1つ目を貼ったあと、いちばん最後の行の後ろをクリックして改行し、2つ目を続けて貼ります。</small></div></li>
    <li><span>4</span><div><b>「Run」を押し、右のゲームの画面を1回クリックしてから、キーで遊ぶ。</b><small>クリックしないと、キーがゲームに届きません。</small></div></li>
   </ol>
   <div class="split-note">
@@ -198,7 +181,7 @@
    <div class="row"><button id="copy-next" class="btn primary" type="button">指示文をコピー</button><a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="btn">Geminiへ <span aria-hidden="true">↗</span></a></div>
    <ol class="after-list">
     <li>Geminiに貼って送る。</li>
-    <li>返ってきたコードをコピーの印でコピーし、Code Makerのコード欄を全部選んで（⌘＋A）貼り替える。</li>
+    <li>返ってきたコードをコピーの印でコピーし、Code Makerのコード欄を全部選んで（⌘＋A）貼り替える。2つに分かれて出たときは、1つ目のあとに2つ目を続けて貼る。</li>
     <li>Runを押して遊ぶ。うまくいったら Save → File。</li>
    </ol>
   </div>
@@ -234,7 +217,7 @@
    <li><b>1回に1つだけ頼む。</b><span>いくつもまとめて頼むと、どこで壊れたのか分からなくなります。</span></li>
    <li><b>数字や色で言う。</b><span>「もっと難しく」より「ライバルの速さを1.5倍に」。「かわいく」より「背景をパステルのピンクに」。</span></li>
    <li><b>起きたことをそのまま伝える。</b><span>「Zを押すと止まる。本当は少しだけ速くなってほしい」のように、したこと・起きたこと・してほしいことに分けます。</span></li>
-   <li><b>変えたくない所も書く。</b><span>「スピードはいまのままで」「タイトル画面は変えないで」。指示文の決まりにも入れてあります。</span></li>
+   <li><b>変えたくない所も書く。</b><span>「スピードはいまのままで」「タイトル画面は変えないで」。頼んだ所だけを直すことは、最初の指示文でも頼んであります。</span></li>
    <li><b>毎回、全文を貼り替える。</b><span>コードの一部だけを貼り足すと、字下げがずれて止まりやすくなります。</span></li>
    <li><b>動いたら保存する。</b><span>Save → File。壊れても、保存したZIPを Load → File で開けば、その時点に戻れます。</span></li>
    <li><b>同じエラーが3回直らないときは、戻る。</b><span>最後に保存したZIPを開き、頼み方を変えるか、新しい会話でいまのコードを添えて頼みます。</span></li>
@@ -304,7 +287,8 @@
   <details><summary>貼ったのに、前のゲームが動く・何も変わらない</summary><p>貼ったあとに、もう一度「Run」を押します。コード欄を全部選んでから（⌘＋A）貼ったかも確かめます。前のコードが下に残っていると、うまく動きません。</p></details>
   <details><summary>キーを押しても動かない</summary><p>右のゲームの画面を1回クリックしてから、キーを押します。タイトル画面では、決められたキー（Enterなど）を押すと始まります。Geminiの説明の「遊び方」を見ます。</p></details>
   <details><summary>黒い枠に英語が出て止まった</summary><p>エラーです。黒い枠の文をなぞってコピーし、STAGE 3 の「エラーが出た」に貼って、指示文をGeminiに送ります。自分で予想して書き換えるより、そのまま渡すほうが早く直ります。</p><button class="btn small-btn" type="button" data-jump-error>STAGE 3 のエラーの欄へ</button></details>
-  <details><summary>Geminiのコードが途中で切れている</summary><p>まず、Geminiの設定が「Hydrogen」・「標準」以上になっているかを見ます。次に「main.py の全文を、省略せずにもう一度出して」と頼みます。「続きを出して」と頼むと、つなぎ目でまちがいやすくなります。長すぎて切れるときは「300行くらいにまとめて」と足します。</p></details>
+  <details><summary>Geminiのコードが途中で切れている</summary><p>まず、Geminiの設定が「Hydrogen」・「標準」以上になっているかを見ます。次に「途中で切れたので、全文を2つに分けて、もう一度出して」と頼みます。</p></details>
+  <details><summary>コードが2つに分かれて出た</summary><p>1つ目をCode Makerに貼ったあと、コードのいちばん最後の行の後ろをクリックして改行し、2つ目を続けて貼ります。そのあとRunを押します。2つ目だけで貼り替えると、前半が消えて動きません。</p></details>
   <details><summary>Geminiのコードが右側の別の画面に出た</summary><p>その画面の上の端にあるコピーの印でコピーします。見つからないときは「コードをチャットの中に、1つのコードブロックで出して」と送ります。</p></details>
   <details><summary>SyntaxError: invalid character と出た</summary><p>コードの中に、日本語入力の「。」や全角の数字・記号が入っています。エラーの文に出ている行を見て、キーボードの「英数」を押してから打ち直します。分からなければ、そのままエラーを STAGE 3 に貼って頼みます。</p></details>
   <details><summary>Geminiが説明だけで、コードを出さない</summary><p>「main.py の全文を、1つのコードブロックで出して」と送ります。</p></details>

@@ -31,29 +31,25 @@ function spriteSvg(name, scale) {
 }
 function paintSprites(root = document) { root.querySelectorAll('[data-sprite]').forEach(el => { el.innerHTML = spriteSvg(el.dataset.sprite, Number(el.dataset.scale) || 2); }); }
 
-/* 指示文の決まり（ひな形・続き・いまのコードつきで共通。続きでも全文を入れる: 頼み直しが続くと決まりを忘れやすいため） */
-const RULES = [
-  'お手本のゲームは雰囲気だけを参考にし、キャラクター・名前・絵はオリジナルにする',
-  'main.py 1 つにまとめる。import は pyxel・random・math だけにする',
-  'pyxel.init(幅, 高さ, title="ゲーム名", fps=30) で始め、幅と高さは 256 以下にする。pyxel.init より前に pyxel の命令（pyxel.sounds など）を使わない',
-  'update と draw に分け、pyxel.run(update, draw) で動かす',
-  '操作は矢印キーと Z・X にする。タイトルから始めるのと、もう一度遊ぶのは Enter にし、pyxel.KEY_RETURN で調べる（pyxel.KEY_ENTER は無いので使わない）',
-  'タイトル → 遊ぶ → クリアかゲームオーバー → Enter でもう一度、の流れにする',
-  '画面の文字は英語にする（日本語はそのままでは表示されないため）',
-  '絵は pyxel.rect・pyxel.circ・pyxel.tri などの図形で描き、画像やフォントのファイルは読み込まない',
-  '効果音を pyxel.sounds で 2 つ以上作り、出来事が起きたときに 1 回だけ pyxel.play で鳴らす（押している間や当たっている間に毎回鳴らさない）。BGM は入れない',
-  'ステージ数・速さ・敵の数・制限時間など、あとで調整したい数字は、コードの先頭に大文字の名前でまとめ、短い日本語のコメントをつける（例：STAGE_COUNT = 3  # ステージの数）',
-  'ファイルの読み書き・input()・time.sleep は使わない',
-  '古い書き方（init の caption=、pyxel.MOUSE_LEFT_BUTTON、btnp の period=）は使わない',
-  '全体で 400 行くらいまでにし、途中を「…」や「省略」で抜かない'
+/* 指示文の決まり。最初の 1 回で「このチャットの進め方」まで決めておき、2 回目からは頼みたいことだけを送れば済むようにする（本人 12/1） */
+const FLOW = [
+  'このあと、このチャットで少しずつ修正を頼むので、毎回、頼んだところだけを直して、コードの全文を出して',
+  '長くて1回で出し切れないときは、先に「長いので2つに分けて出します」と書いてから、関数の切れ目で分けて出して。2つ目は、1つ目のすぐ後ろに続けて貼れば動くようにして',
+  'ステージ数・難しさ（速さや敵の数）・制限時間など、あとで調整したい数字は、コードの先頭にまとめて、日本語のコメントをつけて（例：STAGE_COUNT = 3  # ステージの数）'
 ];
+const NOTES = [
+  'お手本のゲームは雰囲気だけを参考にして、キャラクターや名前はオリジナルにして',
+  '画面の文字は英語にして（日本語は表示されないため）',
+  'いまの Pyxel の書き方にして（Enter キーは pyxel.KEY_RETURN。KEY_ENTER は無い）'
+];
+const block = (title, list) => '「' + title + '」\n' + list.map(r => '-' + r).join('\n');
 const CM = 'Pyxel Code Maker（https://kitao.dev/pyxel/code-maker/）';
 
 const PRESETS = {
-  race: {genre:'レースゲーム', ref:'マリオカートっぽいデザイン', chara:'ネコのドライバー。ライバルはウサギとカメ', stage:'ポップでかわいい感じ。お菓子の国のコース', rule:'3周したらゴール。コースの星を取ると少しのあいだ速くなる'},
-  action: {genre:'横スクロールのアクションゲーム', ref:'スーパーマリオっぽいデザイン', chara:'ペンギンの男の子。敵は雪だるま', stage:'冬の森。雪がちらちら降る', rule:'ジャンプで敵をよけて、ゴールの旗まで行く。コインを集める'},
-  shoot: {genre:'シューティングゲーム', ref:'インベーダーゲームっぽい', chara:'宇宙を飛ぶ小さなロケット。敵はカラフルなUFO', stage:'星がきらきらする夜空', rule:'敵の弾に3回当たったら終わり。最後にボスを倒すとクリア'},
-  catch: {genre:'落ちてくる物をキャッチするゲーム', ref:'どうぶつの森っぽい、やさしい雰囲気', chara:'かごを持ったクマ', stage:'果物の木がある草原', rule:'果物を取ると点が入る。ハチに当たると点が減る。60秒で終わり'}
+  race: {genre:'レースゲーム', ref:'マリオカートっぽいデザイン。ポップでかわいい感じ', chara:'ネコのドライバー。ライバルはウサギとカメ', rule:'お菓子の国のコースを3周したらゴール。コースの星を取ると少しのあいだ速くなる'},
+  action: {genre:'横スクロールのアクションゲーム', ref:'スーパーマリオっぽいデザイン。雪がちらちら降る冬の森', chara:'ペンギンの男の子。敵は雪だるま', rule:'ジャンプで敵をよけて、ゴールの旗まで行く。コインを集める'},
+  shoot: {genre:'シューティングゲーム', ref:'インベーダーゲームっぽい。星がきらきらする夜空', chara:'宇宙を飛ぶ小さなロケット。敵はカラフルなUFO', rule:'敵の弾に3回当たったら終わり。最後にボスを倒すとクリア'},
+  catch: {genre:'落ちてくる物をキャッチするゲーム', ref:'どうぶつの森っぽい、やさしい雰囲気。果物の木がある草原', chara:'かごを持ったクマ', rule:'果物を取ると点が入る。ハチに当たると点が減る。60秒で終わり'}
 };
 const CHANGES = {
   stage:'ステージの数を5つにして。',
@@ -65,11 +61,11 @@ const CHANGES = {
   title:'タイトル画面に、ゲーム名を大きく出して。',
   item:'星のアイテムを出して、取ると5秒間スピードが上がるようにして。'
 };
-const FIELDS = ['genre','ref','chara','stage','rule'];
+const FIELDS = ['genre','ref','chara','rule'];
 const MEMO = ['name','howto','goal','point'];
 const MODE_LABEL = {change:'変えたい', error:'エラー', bug:'動き', first:'ひな形'};
 
-let state = {f:{genre:'',ref:'',chara:'',stage:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}, current:'', self:'', memo:{name:'',howto:'',goal:'',point:''}, log:[]};
+let state = {f:{genre:'',ref:'',chara:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}, current:'', self:'', memo:{name:'',howto:'',goal:'',point:''}, log:[]};
 let storageOk = true;
 try {
   const old = JSON.parse(localStorage.getItem(KEY));
@@ -104,14 +100,13 @@ function showStep(n, focus = true) {
   if (focus) $('#title-' + n).focus({preventScroll:true});
 }
 
-/* ひな形の指示文 */
+/* ひな形の指示文（本人の頼み方の形: 1 行目〜3 行目は本人の逐語） */
 function firstPrompt() {
   const f = state.f;
-  const lines = [['ジャンル', f.genre || '（ここにジャンルが入ります）'], ['デザインのお手本', f.ref], ['主人公・キャラ', f.chara], ['ステージ・見た目', f.stage], ['ルール・入れたいこと', f.rule]]
+  const lines = [['ジャンル', f.genre || '（ここにジャンルが入ります）'], ['デザインのお手本', f.ref], ['主人公・キャラ', f.chara], ['ルール・入れたいこと', f.rule]]
     .filter(([, v]) => clean(v)).map(([k, v]) => '-' + k + '：' + oneLine(v));
   return 'Pyxel Code Maker で動くゲームのコードを作成して。\nhttps://kitao.dev/pyxel/code-maker/\nなお、Python で書き、全文を出力すること。\n\n「ゲームの内容」\n' + lines.join('\n') +
-    '\n\n「守ること」\n' + RULES.map(r => '-' + r).join('\n') +
-    '\n\n「返し方」\n-main.py の全文を、1 つのコードブロックで出す\n-コードのあとに、遊び方と、先頭にまとめた調整できる数字の一覧を短く書く';
+    '\n\n' + block('このチャットの進め方', FLOW) + '\n\n' + block('Code Maker で動かすための注意', NOTES);
 }
 function renderFirst() {
   $('#first-prompt').value = firstPrompt();
@@ -119,32 +114,22 @@ function renderFirst() {
   const tag = $('#prompt-state'); tag.textContent = ready ? 'コピーできます' : 'ジャンルを書くと完成'; tag.classList.toggle('ready', ready);
 }
 
-/* 続きの指示文 */
+/* 続きの指示文。同じチャットなら頼みたいことだけ（進め方は 1 回目で決めてある）。いまのコードを添えるときは、新しいチャットでも通じるように進め方と注意も入れる */
 function nextPrompt() {
   const fresh = !!clean(state.current);
-  const tail = [];
-  const rules = RULES.map(r => '-' + r);
-  let head, body, keep, after;
+  let ask;
   if (state.mode === 'error') {
-    head = fresh ? CM + 'で動くゲームを作っている。下の「いまのコード」を Code Maker で動かしたら、次のエラーが出て止まった。原因を見つけて直して。' : 'Code Maker で動かしたら、次のエラーが出て止まった。原因を見つけて直して。';
-    body = '「エラー」\n' + (clean(state.error) || '（ここに黒い枠のエラーの文が入ります）');
-    keep = '-エラーを直すのに要るところ以外は変えない';
-    after = '-コードのあとに、何が原因だったかを 1 行で書く';
+    ask = 'Code Maker で動かしたら、次のエラーが出て止まった。直して。\n\n' + (clean(state.error) || '（ここに黒い枠のエラーの文が入ります）');
   } else if (state.mode === 'bug') {
     const b = state.bug;
-    head = fresh ? CM + 'で動くゲームを作っている。下の「いまのコード」のゲームで、思った動きにならないところがある。直して。' : 'さっきのゲームで、思った動きにならないところがある。直して。';
-    body = '「起きたこと」\n-' + (oneLine(b.do) || '（何をしたら）') + '、' + (oneLine(b.got) || '（どうなった）') + '\n\n「本当はこうなってほしい」\n-' + (oneLine(b.want) || '（どうなってほしい）');
-    keep = '-直すのに要るところ以外は変えない';
-    after = '-コードのあとに、何を直したかを 1〜2 行で書く';
+    ask = '思った動きにならないところがある。直して。\n\n' + (oneLine(b.do) || '（何をしたら）') + '、' + (oneLine(b.got) || '（どうなった）') + '。本当は、' + (oneLine(b.want) || '（どうなってほしい）') + '。';
   } else {
-    head = fresh ? CM + 'で動くゲームを作っている。下の「いまのコード」を、次のように変えて。' : 'さっきのゲームを、次のように変えて。';
-    body = '「変えたいこと」\n' + (clean(state.change) || '（ここに、変えたいことが入ります）');
-    keep = '-頼んだところ以外は、なるべく変えない';
-    after = '-コードのあとに、変えたところを 1〜2 行で書く';
+    ask = '次のように修正して。\n\n' + (clean(state.change) || '（ここに、変えたいことが入ります）');
   }
-  tail.push(head, '', body, '', '「守ること」', keep, ...rules, '-main.py の全文を、1 つのコードブロックで出す。途中を「…」や「省略」で抜かない', after);
-  if (fresh) tail.push('', '「いまのコード」', '```python', state.current.replace(/\s+$/, ''), '```');
-  return tail.join('\n');
+  if (!fresh) return ask + '\n\n修正したコードの全文を出して。';
+  return CM + 'で動くゲームを作っている。下の「いまのコード」をもとに、次の頼みを聞いて。\n\n' + ask +
+    '\n\n' + block('このチャットの進め方', FLOW) + '\n\n' + block('Code Maker で動かすための注意', NOTES) +
+    '\n\n「いまのコード」\n```python\n' + state.current.replace(/\s+$/, '') + '\n```';
 }
 function nextReady() {
   if (state.mode === 'error') return !!clean(state.error);
