@@ -3,7 +3,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const KEY = 'sj-pyxel-vibe-v1';
-const titles = ['準備する', 'ひな形をつくる', '仕上げる', 'まとめる'];
+const titles = ['準備する', 'ひな形をつくる', '仕上げる', '出す'];
 
 /* ドットの絵。1 字が 1 マス。'.' は透明 */
 const PAL = {K:'#14172b',W:'#ffffff',w:'#eeeeee',R:'#d4186c',P:'#ff9798',Y:'#e9c35b',O:'#d38441',G:'#70c6a9',T:'#19959c',B:'#395c98',b:'#7696de',S:'#a9c1ff',N:'#2b335f',U:'#7e2072',A:'#a3a3a3',F:'#edc7b0'};
@@ -62,9 +62,8 @@ const HINTS = [
 ];
 const HINT_TEXTS = HINTS.flatMap(([, list]) => list.map(([, t]) => t));
 const FIELDS = ['genre','ref','chara','rule'];
-const MEMO = ['name','howto','goal','point'];
 
-let state = {f:{genre:'',ref:'',chara:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}, memo:{name:'',howto:'',goal:'',point:''}};
+let state = {f:{genre:'',ref:'',chara:'',rule:''}, mode:'change', change:'', error:'', bug:{do:'',got:'',want:''}};
 let storageOk = true;
 try {
   const old = JSON.parse(localStorage.getItem(KEY));
@@ -73,7 +72,6 @@ try {
     for (const k of ['change','error']) if (typeof old[k] === 'string') state[k] = old[k];
     if (['change','error','bug'].includes(old.mode)) state.mode = old.mode;
     if (old.bug) for (const k of ['do','got','want']) if (typeof old.bug[k] === 'string') state.bug[k] = old.bug[k];
-    if (old.memo) for (const k of MEMO) if (typeof old.memo[k] === 'string') state.memo[k] = old.memo[k];
   }
 } catch (e) { storageOk = false; }
 function persist() { try { localStorage.setItem(KEY, JSON.stringify({...state, version:1})); } catch (e) { if (storageOk) { storageOk = false; toast('このブラウザでは入力を残せません。ページを閉じると消えます。'); } } }
@@ -214,12 +212,6 @@ $('#copy-next').addEventListener('click', async () => {
     toast(msg); ({change:() => $('#f-change'), error:() => $('#f-error'), bug:() => (clean(state.bug.do) || clean(state.bug.got)) ? $('#f-bug-want') : $('#f-bug-do')})[state.mode]().focus(); return;
   }
   await copy(nextPrompt(), $('#next-prompt'));
-});
-for (const k of MEMO) { const el = $('#f-' + k); el.value = state.memo[k]; el.addEventListener('input', () => { state.memo[k] = el.value; persist(); }); }
-$('#copy-memo').addEventListener('click', () => {
-  const m = state.memo;
-  const text = ['ゲームの名前：' + oneLine(m.name), '操作のしかた：' + oneLine(m.howto), 'ゲームの目的：' + oneLine(m.goal), 'こだわった所：' + oneLine(m.point)].join('\n');
-  copy(text);
 });
 
 $('#help-open').addEventListener('click', () => openDialog($('#help-dialog')));

@@ -7,7 +7,7 @@
 <title>ゲームをつくる｜Pyxel Code Maker × Gemini</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22 shape-rendering=%22crispEdges%22%3E%3Crect width=%2216%22 height=%2216%22 fill=%22%232B335F%22/%3E%3Crect x=%222%22 y=%225%22 width=%2212%22 height=%227%22 fill=%22%23E9C35B%22/%3E%3Crect x=%224%22 y=%227%22 width=%223%22 height=%221%22 fill=%22%232B335F%22/%3E%3Crect x=%225%22 y=%226%22 width=%221%22 height=%223%22 fill=%22%232B335F%22/%3E%3Crect x=%2210%22 y=%227%22 width=%222%22 height=%222%22 fill=%22%23D4186C%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/dotgothic16.css">
-<link rel="stylesheet" href="app.css?v=3">
+<link rel="stylesheet" href="app.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">本文へ</a>
@@ -23,7 +23,7 @@
 <button data-step="0" type="button"><span class="step-no">1</span><span class="step-text">準備する</span></button>
 <button data-step="1" type="button"><span class="step-no">2</span><span class="step-text">ひな形をつくる</span></button>
 <button data-step="2" type="button"><span class="step-no">3</span><span class="step-text">仕上げる</span></button>
-<button data-step="3" type="button"><span class="step-no">4</span><span class="step-text">まとめる</span></button>
+<button data-step="3" type="button"><span class="step-no">4</span><span class="step-text">出す</span></button>
 </nav>
 <main id="main">
 
@@ -182,36 +182,29 @@
    <li><b>コードの先頭の数字も見る。</b><span>ステージ数や速さなどの数字が、先頭にまとまっています。どの数字が何を決めているかが分かると、次に頼むことを決めやすくなります。</span></li>
   </ol>
  </div>
- <div class="row end"><button class="btn primary big" type="button" data-go="3">まとめる <span aria-hidden="true">→</span></button></div>
+ <div class="row end"><button class="btn primary big" type="button" data-go="3">出す <span aria-hidden="true">→</span></button></div>
 </section>
 
 <!-- 04 まとめる -->
 <section class="stage" data-panel="3" aria-labelledby="title-3" hidden>
- <div class="stage-title"><div><p class="eyebrow">STAGE 4 ／ まとめる</p><h1 id="title-3" tabindex="-1">遊び方を、メモしておく。</h1><p class="lead">作品は、あとで出して見せ合います。そのときに書く遊び方を、いまのうちにメモしておきます。</p></div></div>
+ <div class="stage-title"><div><p class="eyebrow">STAGE 4 ／ 出す</p><h1 id="title-3" tabindex="-1">できたら、みんなの作品（ゲーム）に出す。</h1><p class="lead">出したゲームは、同じ組の人が遊んで、いいねやコメントを付けられます。1人3本まで出せます。</p></div></div>
 
- <div class="window memo-card">
-  <p class="window-title"><span class="sprite" data-sprite="pad" data-scale="2" aria-hidden="true"></span>遊び方メモ</p>
-  <p class="small muted">このブラウザにだけ残ります。</p>
-  <div class="grid two tight">
-   <div>
-    <label class="field-label" for="f-name">ゲームの名前</label>
-    <input id="f-name" class="text-input" type="text" maxlength="40" autocomplete="off" placeholder="例：CANDY RACE">
-    <label class="field-label" for="f-howto">操作のしかた</label>
-    <textarea id="f-howto" class="text-area short" maxlength="300" placeholder="例：← → で曲がる。Z でダッシュ。Enter でもう一度"></textarea>
-   </div>
-   <div>
-    <label class="field-label" for="f-goal">ゲームの目的</label>
-    <textarea id="f-goal" class="text-area short" maxlength="300" placeholder="例：ライバルより先に3周する。星を取ると速くなる"></textarea>
-    <label class="field-label" for="f-point">こだわった所</label>
-    <textarea id="f-point" class="text-area short" maxlength="300" placeholder="例：お菓子の国らしく、道の色をステージごとに変えた"></textarea>
-   </div>
-  </div>
-  <div class="row"><button type="button" class="btn" id="copy-memo">メモをコピー</button></div>
+ <div class="window">
+  <p class="window-title"><span class="sprite" data-sprite="star" data-scale="2" aria-hidden="true"></span>みんなの作品（ゲーム）に出す</p>
+  <ol class="guide-steps">
+   <li><span>1</span><div><b>Code Makerのコード欄をクリックし、全部選んで（⌘＋A）、コピーする（⌘＋C）。</b><small>WindowsはCtrl＋A・Ctrl＋C。</small></div></li>
+   <li><span>2</span><div><b>みんなの作品（ゲーム）を開き、組と出席番号でログインする。</b><small>初めての人は、ここで自分のパスワードを決めます（4文字以上）。忘れないようにメモしておきます。</small><a class="btn primary" id="gallery-link" href="https://game-gallery.153-115-26-26.sslip.io/" target="_blank" rel="noopener noreferrer">みんなの作品（ゲーム）を開く <span aria-hidden="true">↗</span></a></div></li>
+   <li><span>3</span><div><b>「作品を出す」を押し、コードを貼って、ゲームの名前・操作のしかた・目的・こだわった所を書いて出す。</b></div></li>
+   <li><span>4</span><div><b>出した作品を遊び、表紙にしたい場面で「この場面を表紙にする」を押す。</b></div></li>
+  </ol>
  </div>
 
- <div class="alert">
-  <span class="sprite" data-sprite="warn" data-scale="3" aria-hidden="true"></span>
-  <p><b>作品の出し方は、次の回に知らせます。</b></p>
+ <div class="window">
+  <p class="window-title"><span class="sprite" data-sprite="clip" data-scale="2" aria-hidden="true"></span>直したとき・続きを作るとき</p>
+  <ol class="guide-steps">
+   <li><span>1</span><div><b>直したコードは、同じ作品の「コードを出し直す」から出す。</b><small>いいねとコメントは、そのまま残ります。</small></div></li>
+   <li><span>2</span><div><b>次の回に続きを作るときは、マイページの「コードをコピー」を押し、Code Makerのコード欄に貼る。</b><small>Geminiのチャットが残っていれば、そのまま同じチャットで頼み直せます。</small></div></li>
+  </ol>
  </div>
 </section>
 
@@ -238,5 +231,5 @@
   <details><summary>コピーや貼り付けができない</summary><p>欄の中をクリックし、Macは⌘＋A（全部選ぶ）→ ⌘＋C（コピー）→ 貼りたい所で ⌘＋V。WindowsはCtrlキーで同じように押します。</p></details>
  </div>
 </dialog>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
